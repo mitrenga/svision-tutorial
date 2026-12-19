@@ -15,6 +15,7 @@
 $platforms = [
   'zx'       => 'ZX Spectrum',
   'c64'      => 'Commodore 64',
+  'cpc'      => 'Amstrad CPC',
   'atari8'   => 'Atari 8-bit',
   'vga'      => 'VGA',
   'terminal' => 'Terminal',
@@ -28,12 +29,13 @@ $platforms = [
 $topics = [
   ['id' => 'helloworld', 'title' => 'Hello world',
    'blurb' => 'The smallest possible svision application: one platform, one model, one text entity in the machine\'s font. The skeleton every project starts from.',
-   'platforms' => ['zx', 'c64', 'atari8', 'vga', 'terminal', 'snes', 'arcade', 'vector', 'webgl2', 'adaptive']],
+   'platforms' => ['zx', 'c64', 'cpc', 'atari8', 'vga', 'terminal', 'snes', 'arcade', 'vector', 'webgl2', 'adaptive']],
   ['id' => 'demo', 'title' => 'Demo',
    'blurb' => 'The whole layer of one platform on a single screen — not a game, a place to see what the platform can do.',
    'blurbs' => [
      'zx'       => 'The ZX Spectrum layer on one screen: attributes and colour clash, the border, the beeper, sprites over the video RAM — the common ground of the Spectrum remakes.',
      'c64'      => 'The Commodore 64 layer: the text screen with screen codes and Color RAM, the Char ROM, the border, hardware sprites and the SID.',
+     'cpc'      => 'The Amstrad CPC layer: the video memory of a 464 in the three modes of the gate array, the 27 colours on 16 pens, the firmware\'s character set, the border and a sprite drawn by XOR.',
      'atari8'   => 'The Atari 400/800/XL/XE layer: the ANTIC display list over 64 KB, GTIA colours of a PAL 800XL, player/missile graphics.',
      'vga'      => 'The VGA layer of the DOS remakes: mode 13h video RAM, the 256-colour palette, the 4:3 picture, samples.',
      'terminal' => 'The terminal platform on the 15IE-00-013 of Tetris 1984, a VT52 on a serial line at 9600 baud — the host sends bytes, the firmware draws them; KOI-7 Latin and Cyrillic, cursor addressing, tabs, the bell, the status line and the keyboard with the host\'s echo.',
@@ -43,7 +45,7 @@ $topics = [
      'webgl2'   => 'The 3D platform: a scene without DOM rendered by WebGL2 — lit cube, sphere and cylinder over a grid, with a 2D overlay.',
      'adaptive' => 'The platform of the library\'s own games: the logical desktop follows the window instead of a fixed machine screen.',
    ],
-   'platforms' => ['zx', 'c64', 'atari8', 'vga', 'terminal', 'snes', 'arcade', 'vector', 'webgl2', 'adaptive']],
+   'platforms' => ['zx', 'c64', 'cpc', 'atari8', 'vga', 'terminal', 'snes', 'arcade', 'vector', 'webgl2', 'adaptive']],
 ];
 
 $topicIds = array_column($topics, 'id');
@@ -65,7 +67,7 @@ $shellJSON = json_encode(['platforms' => $platforms, 'topics' => $topics, 'topic
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>svision tutorial</title>
-  <meta name="description" content="Demos of the svision library, each on the platforms it supports: ZX Spectrum, Commodore 64, Atari 8-bit, VGA, a serial terminal, Super Nintendo, arcade, vector, 3D and adaptive.">
+  <meta name="description" content="Demos of the svision library, each on the platforms it supports: ZX Spectrum, Commodore 64, Amstrad CPC, Atari 8-bit, VGA, a serial terminal, Super Nintendo, arcade, vector, 3D and adaptive.">
   <link rel="icon" href="favicon.ico<?= $ver ?>">
   <link rel="stylesheet" href="shell.css<?= $ver ?>">
 </head>
