@@ -13,9 +13,11 @@ topic changes and is remembered in the browser. On a narrow screen the list
 hides behind the menu button. `?demo=<topic>&platform=<platform>` picks a demo
 so a link can be shared.
 
-Topics: `helloworld` (all ten platforms), `demo` (the former zxdemo,
+Topics: `helloworld` (all eleven platforms), `sprite` (one sprite in the middle of
+the desktop — the logo of the machine where `sources/logo/` has one, a lettering
+elsewhere; the grids are made by `tools/mksprites.mjs`), `demo` (the former zxdemo,
 c64demo, atari8demo, vgademo, snesdemo, arcadedemo, vectordemo, webgl2demo and
-adaptivedemo, plus a terminal demo written here, as its ten platforms).
+adaptivedemo, plus a terminal and an Amstrad CPC demo written here, as its eleven platforms).
 
 ## Running
 
@@ -30,6 +32,17 @@ Put the application in `demos/<topic>/<platform>/` with
 `app/svision -> ../../../../../svision` and add the topic (or the platform to
 the topic's list) in `$topics` in `index.php`; a platform-specific blurb goes
 to `blurbs`.
+
+## The sprites
+
+`node tools/mksprites.mjs [--preview <dir>] [platform ...]` writes
+`demos/sprite/<platform>/app/spriteData.js`: it renders the logo
+(`sources/logo/<platform>.svg`) or a lettering of its own with `rsvg-convert`,
+classes every pixel by the picture's few colours and samples the grid, so
+there are no blends. Every sprite is three quarters of its desktop wide and
+3.1 to 4.1 times as wide as tall on the screen; the width (`WIDTH`), the range
+of shapes (`RATIO`) and the colours are at the top of the tool. Needs
+`rsvg-convert` and ImageMagick.
 
 ## Server
 

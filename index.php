@@ -46,6 +46,22 @@ $topics = [
      'adaptive' => 'The platform of the library\'s own games: the logical desktop follows the window instead of a fixed machine screen.',
    ],
    'platforms' => ['zx', 'c64', 'cpc', 'atari8', 'vga', 'terminal', 'snes', 'arcade', 'vector', 'webgl2', 'adaptive']],
+  ['id' => 'sprite', 'title' => 'Sprite',
+   'blurb' => 'One sprite in the middle of the desktop: a grid of characters, one per pixel, and a palette that gives each its colour. The same size on every platform — three quarters of the screen across.',
+   'blurbs' => [
+     'zx'       => 'One sprite in the middle of the desktop: the logo of the ZX Spectrum as a grid of characters, one per pixel, in the colours of the machine. Drawn pixel by pixel — the attribute cells of the real screen do not bind it.',
+     'c64'      => 'One sprite in the middle of the desktop: the logo of the Commodore 64 as a grid of characters, one per pixel, in the 16 colours of the VIC-II. The library\'s free sprite, not one of the chip\'s eight.',
+     'cpc'      => 'One sprite in the middle of the desktop: the badge of the Amstrad CPC as a grid of characters, one per pixel, in the colours of the gate array.',
+     'atari8'   => 'One sprite in the middle of the desktop: the Atari logo as a mono sprite — a grid that marks its pixels, painted in one register value of GTIA on the blue of Graphics 0.',
+     'vga'      => 'One sprite in the middle of the desktop: a lettering whose grid of characters runs through the 24 hues of the BIOS\'s default palette, with a shadow in the dark ring.',
+     'terminal' => 'One sprite in the middle of the screen: a terminal draws characters, but its screen is a raster of dots all the same — a mono lettering in the green of the tube, doubled across because a dot is twice as tall as wide.',
+     'snes'     => 'One sprite in the middle of the desktop: a lettering in 15-bit colours as the console\'s CGRAM holds them, the four letters in the colours of the pad\'s buttons.',
+     'arcade'   => 'One sprite in the middle of the cabinet\'s screen: a lettering in three bands of colour, as strips of film on the glass coloured an early game.',
+     'vector'   => 'No pixels on an XY monitor: an object is a display list, the lines the beam draws — here a lettering of the Atari vector font, three quarters of the screen across.',
+     'webgl2'   => 'A sprite in 3D: the same grid of characters, but every run of pixels is a box — a plate of bricks at the origin, turned a little so its depth shows.',
+     'adaptive' => 'One sprite in the middle of a desktop that follows the window: a lettering with a shadow, centred again on every resize.',
+   ],
+   'platforms' => ['zx', 'c64', 'cpc', 'atari8', 'vga', 'terminal', 'snes', 'arcade', 'vector', 'webgl2', 'adaptive']],
 ];
 
 $topicIds = array_column($topics, 'id');
