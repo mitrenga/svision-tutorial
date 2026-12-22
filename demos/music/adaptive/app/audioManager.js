@@ -18,7 +18,7 @@ export class AudioManager extends AbstractAudioManager {
   /** the recording, from the root of the demo */
   static get FILE() { return 'assets/prelude.opus'; }
   /** the loudness of the recording against the file: it is a quiet one */
-  static get VOLUME() { return 1.2; }
+  static get VOLUME() { return 1.44; }
 
   constructor(app) {
     super(app);
