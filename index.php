@@ -62,6 +62,22 @@ $topics = [
      'adaptive' => 'One sprite in the middle of a desktop that follows the window: a lettering with a shadow, centred again on every resize.',
    ],
    'platforms' => ['zx', 'c64', 'cpc', 'atari8', 'vga', 'terminal', 'snes', 'arcade', 'vector', 'webgl2', 'adaptive']],
+  ['id' => 'music', 'title' => 'Music',
+   'blurb' => 'One piece on every platform: the Prelude in C major, BWV 846, from the Well-Tempered Clavier of J. S. Bach, each time played by what the machine has — a beeper, a sound chip, a sample, a bell. Space, Enter or a tap starts and stops it.',
+   'blurbs' => [
+     'zx'       => 'The prelude on the beeper, played as the title screen of Manic Miner plays its tune: one loop with two byte counters that both flip the one bit of port $FE — every note twice, a hair apart, XORed. The counters are whole passes of the loop, so the top notes are a little out of tune and the lowest bass sounds an octave up.',
+     'c64'      => 'The prelude on the SID 6581: the bass a triangle on voice 1, the held second note and the figure two pulses of different widths, each with its own envelope from the chip.',
+     'cpc'      => 'The prelude on the AY-3-8912 at 1 MHz: the three channels are the three voices of the piece, the decay of every note written to the level registers frame by frame.',
+     'atari8'   => 'The prelude on POKEY: the four 8-bit channels joined into two 16-bit ones clocked by the machine clock, because an 8-bit divider is out of tune — one pair holds the bass, the other plays the rest.',
+     'vga'      => 'The prelude on the AdLib card of a DOS machine: the OPL2, nine channels of two-operator FM — one patch on all of them, the figure going round seven channels so that its notes ring into each other.',
+     'terminal' => 'A terminal has no music, only a bell: the host types the prelude as note names in its tempo, a bar per line, and rings BEL at the start of every bar.',
+     'snes'     => 'The prelude the way the console\'s sound unit works: one short looped sample played at a pitch of its own for every note, eight voices, an envelope and the echo — rendered ahead into PCM, the library has no S-DSP model yet.',
+     'arcade'   => 'The prelude on the AY-3-8910 of an arcade board: the bass on the chip\'s hardware envelope, the other notes taking turns on two channels so that each rings two steps.',
+     'vector'   => 'The prelude on POKEY as the vector cabinets had it, here at 1.512 MHz: two 16-bit pairs of channels, one for the bass and one for the rest; the text is drawn by the beam.',
+     'webgl2'   => 'The prelude as a harpsichord from the oscillator handler, and the bar in 3D: a column for every note of the bar, as tall as the note is high, the sounding one lit.',
+     'adaptive' => 'The prelude from a recording — Kimiko Ishizaka\'s, from her Open Well-Tempered Clavier: no chip to imitate and no notes — an Opus file the browser decodes and the sample handler plays, with the course of the sound drawn across the desktop and the played part lit.',
+   ],
+   'platforms' => ['zx', 'c64', 'cpc', 'atari8', 'vga', 'terminal', 'snes', 'arcade', 'vector', 'webgl2', 'adaptive']],
 ];
 
 $topicIds = array_column($topics, 'id');
