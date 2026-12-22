@@ -17,6 +17,8 @@ export class AudioManager extends AbstractAudioManager {
 
   /** the recording, from the root of the demo */
   static get FILE() { return 'assets/prelude.opus'; }
+  /** the loudness of the recording against the file: it is a quiet one */
+  static get VOLUME() { return 1.2; }
 
   constructor(app) {
     super(app);
@@ -60,6 +62,9 @@ export class AudioManager extends AbstractAudioManager {
       }
       this.fileSize = bytes.byteLength;      // before the decoding: it takes the bytes away
       this.decodeSample(bytes, (sample) => {
+        if (sample) {
+          sample.volume = AudioManager.VOLUME;
+        }
         this.sample = sample;
         done(!!sample);
       }, url);
